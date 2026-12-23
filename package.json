@@ -1,0 +1,73 @@
+{
+  "name": "deepseek-desktop",
+  "version": "1.0.0",
+  "description": "DeepSeek 电脑版桌面客户端（第三方独立实现，支持官方 API 与本地开源模型）",
+  "main": "main.js",
+  "author": "Desktop Client",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build-renderer.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "start": "npm run build && electron .",
+    "test": "node scripts/run-tests.mjs",
+    "dist:win": "npm run icon && npm run build && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.desktop.deepseekclient",
+    "productName": "DeepSeek",
+    "executableName": "DeepSeek",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "local-engine.js",
+      "lib/**/*.js",
+      "package.json",
+      "dist/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "DeepSeek-Desktop-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DeepSeek",
+      "language": "2052"
+    },
+    "portable": {
+      "artifactName": "DeepSeek-Desktop-${version}-Portable.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "37.10.3",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.25.0",
+    "dompurify": "^3.2.4",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.21",
+    "marked": "^15.0.7",
+    "marked-katex-extension": "^5.1.4"
+  },
+  "dependencies": {}
+}
