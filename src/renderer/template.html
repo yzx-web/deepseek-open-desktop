@@ -1,96 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http: https: ws: wss:; font-src 'self' data:; worker-src 'none';" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="__CSP__" />
   <title>DeepSeek</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="katex.min.css" />
+  <!--VENDOR_HEAD-->
+  <!--APP_STYLE_LINK-->
 </head>
 <body>
   <div id="app" class="app-shell">
+    <!-- ===== 侧边栏 ===== -->
     <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <div class="brand" title="DeepSeek">
-          <span class="brand-mark" id="brand-logo"></span>
-          <span class="brand-word">deepseek</span>
+      <div class="side-top">
+        <div class="brand-row">
+          <span class="brand-logo" id="brand-logo"></span>
+          <span class="brand-name">DeepSeek</span>
+          <button class="icon-btn side-collapse" id="btn-collapse-side" data-act="toggle-sidebar" title="收起侧边栏 (Ctrl+B)"></button>
         </div>
-        <button class="icon-btn" id="btn-collapse-sidebar" title="收起侧边栏"> <!-- panel icon injected --> </button>
+        <button class="new-chat-btn" id="btn-new-chat" data-act="new-chat"></button>
+        <div class="search-box" id="search-box"></div>
       </div>
-
-      <div class="sidebar-top-actions">
-        <button class="new-chat-btn" id="btn-new-chat">
-          <span class="nc-left"><span id="ic-new-chat"></span><span>开启新对话</span></span>
-          <span class="kbd">Ctrl J</span>
-        </button>
-      </div>
-
-      <div class="search-wrap" id="search-box"></div>
-
-      <div class="chat-list-scroll" id="chat-list"></div>
-
-      <div class="sidebar-footer">
-        <button class="side-foot-btn" id="btn-hub">
-          <span class="sfb-icon" id="ic-hub"></span>
-          <span>模型与开源中心</span>
-          <span class="pill-tag" id="engine-pill">本地</span>
-        </button>
-        <button class="side-foot-btn" id="btn-settings">
-          <span class="sfb-icon" id="ic-settings"></span>
-          <span>设置</span>
-        </button>
+      <div class="history-scroll" id="history-list"></div>
+      <div class="side-bottom">
+        <button class="hub-entry-btn" id="btn-hub" data-act="open-hub"></button>
+        <div class="conn-status-card" id="conn-status-card" data-act="open-hub" title="查看/切换模型服务">
+          <span class="status-dot" id="status-dot"></span>
+          <div class="conn-status-text"><div id="status-title">本地模型</div><div class="conn-sub" id="status-sub"></div></div>
+        </div>
+        <button class="settings-entry" data-act="open-settings" id="btn-settings"></button>
       </div>
     </aside>
 
-    <div class="sidebar-rail" id="sidebar-rail">
-      <button class="icon-btn" id="btn-rail-open" title="展开侧边栏"></button>
-      <button class="icon-btn" id="btn-rail-new" title="新对话"></button>
-    </div>
-
-    <main class="main-area" id="main-area">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="icon-btn hidden" id="btn-expand-sidebar-top" title="展开侧边栏"></button>
-          <div class="model-selector" id="model-selector" title="点击切换模型与接口">
-            <span class="model-name" id="topbar-model-name">DeepSeek</span>
-            <span class="model-caret" id="topbar-model-caret"></span>
+    <!-- ===== 主对话区域 ===== -->
+    <main id="main-area" class="main-area">
+      <header class="chat-header" id="chat-header">
+        <div class="header-left">
+          <button class="icon-btn" data-act="toggle-sidebar" title="显示/隐藏侧边栏 (Ctrl+B)" id="btn-header-panel"></button>
+          <div class="model-pill-wrap">
+            <button class="model-pill" id="model-pill" data-act="toggle-model-menu">
+              <span id="header-model-name">deepseek-flash</span>
+              <span id="model-pill-chevron"></span>
+            </button>
           </div>
-          <span class="privacy-chip" id="privacy-chip">开源本地运行</span>
+          <span class="header-chat-title" id="header-chat-title"></span>
         </div>
-        <div class="topbar-right">
-          <button class="hub-pill-btn" id="btn-header-hub" title="下载开源模型与连接模型">开源模型库</button>
-          <button class="icon-btn" id="btn-header-more" title="对话操作"></button>
+        <div class="header-right">
+          <button class="ghost-btn" data-act="export-current" title="导出当前对话为 Markdown 文件" id="btn-export-cur"></button>
+          <button class="ghost-btn" data-act="open-hub" title="模型与开源中心 (Ctrl+M)" id="btn-header-hub"></button>
+          <button class="icon-btn" id="btn-more-menu" data-act="toggle-more-menu" title="更多"></button>
         </div>
       </header>
 
-      <div class="content-scroll" id="content-scroll">
-        <div id="welcome-view" class="welcome-view"></div>
-        <div id="messages-wrap" class="messages-wrap hidden">
-          <div id="messages" class="messages-inner"></div>
-          <div class="chat-bottom-spacer"></div>
+      <div class="chat-stage" id="chat-stage">
+        <div id="welcome-view" class="welcome-view">
+          <div class="welcome-inner">
+            <div class="welcome-hero">
+              <div class="welcome-logo" id="welcome-logo"></div>
+              <h1>我是 DeepSeek，很高兴见到你！</h1>
+              <p class="welcome-sub">我可以帮你写代码、读文档、分析问题，随时开始吧。</p>
+            </div>
+            <div id="composer-welcome-slot"></div>
+            <div class="welcome-guide" id="welcome-guide" hidden></div>
+          </div>
         </div>
+        <div id="messages-wrap" class="messages-wrap" hidden>
+          <div class="messages-inner" id="messages"></div>
+        </div>
+        <button class="scroll-bottom-btn" id="btn-scroll-bottom" data-act="scroll-bottom" hidden></button>
       </div>
 
-      <button class="scroll-bottom-btn hidden" id="btn-scroll-bottom" title="滚动到底部"></button>
-
       <div class="composer-dock" id="composer-dock">
-        <div class="composer-wrap">
-          <div id="attachment-preview" class="attachment-preview hidden"></div>
-          <div class="composer-box" id="composer-box"></div>
-          <div class="composer-disclaimer">内容由 AI 生成，请仔细甄别</div>
-        </div>
+        <div class="composer-inner" id="composer-dock-slot"></div>
+        <div class="ai-disclaimer">内容由 AI 生成，请仔细甄别 · <span id="provider-hint-foot"></span></div>
       </div>
     </main>
   </div>
 
+  <div id="popover-root"></div>
   <div id="modal-root"></div>
   <div id="modal2-root"></div>
-  <div id="menu-root"></div>
-  <div id="toast-root" class="toast-container"></div>
+  <div id="toast-root"></div>
+  <div id="lightbox-root"></div>
+  <div class="drop-overlay" id="drop-overlay" hidden><div class="drop-overlay-box">松开鼠标，把图片或文件添加到对话</div></div>
 
-  <script src="catalog.js"></script>
-  <script src="vendor.js"></script>
-  <script src="app.js"></script>
+  <!--APP_SCRIPTS-->
 </body>
 </html>
