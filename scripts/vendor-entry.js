@@ -1,0 +1,57 @@
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
+import hljs from 'highlight.js/lib/core';
+import katex from 'katex';
+
+// Register common programming languages for code block highlighting.
+import javascript from 'highlight.js/lib/languages/javascript';
+import typescript from 'highlight.js/lib/languages/typescript';
+import python from 'highlight.js/lib/languages/python';
+import java from 'highlight.js/lib/languages/java';
+import c from 'highlight.js/lib/languages/c';
+import cpp from 'highlight.js/lib/languages/cpp';
+import csharp from 'highlight.js/lib/languages/csharp';
+import go from 'highlight.js/lib/languages/go';
+import rust from 'highlight.js/lib/languages/rust';
+import bash from 'highlight.js/lib/languages/bash';
+import json from 'highlight.js/lib/languages/json';
+import xml from 'highlight.js/lib/languages/xml';
+import css from 'highlight.js/lib/languages/css';
+import sql from 'highlight.js/lib/languages/sql';
+import yaml from 'highlight.js/lib/languages/yaml';
+import markdown from 'highlight.js/lib/languages/markdown';
+import php from 'highlight.js/lib/languages/php';
+import ruby from 'highlight.js/lib/languages/ruby';
+
+hljs.registerLanguage('javascript', javascript);
+hljs.registerLanguage('typescript', typescript);
+hljs.registerLanguage('python', python);
+hljs.registerLanguage('java', java);
+hljs.registerLanguage('c', c);
+hljs.registerLanguage('cpp', cpp);
+hljs.registerLanguage('csharp', csharp);
+hljs.registerLanguage('go', go);
+hljs.registerLanguage('rust', rust);
+hljs.registerLanguage('bash', bash);
+hljs.registerLanguage('json', json);
+hljs.registerLanguage('xml', xml);
+hljs.registerLanguage('css', css);
+hljs.registerLanguage('sql', sql);
+hljs.registerLanguage('yaml', yaml);
+hljs.registerLanguage('markdown', markdown);
+hljs.registerLanguage('php', php);
+hljs.registerLanguage('ruby', ruby);
+hljs.registerAliases(['js', 'node'], { language: 'javascript' });
+hljs.registerAliases(['ts'], { language: 'typescript' });
+hljs.registerAliases(['py'], { language: 'python' });
+hljs.registerAliases(['sh', 'shell', 'zsh', 'powershell', 'cmd'], { language: 'bash' });
+hljs.registerAliases(['html', 'vue', 'svg'], { language: 'xml' });
+hljs.registerAliases(['yml'], { language: 'yaml' });
+hljs.registerAliases(['md'], { language: 'markdown' });
+hljs.registerAliases(['cs', 'dotnet'], { language: 'csharp' });
+hljs.registerAliases(['rs'], { language: 'rust' });
+
+window.marked = marked;
+window.DOMPurify = DOMPurify;
+window.hljs = hljs;
+window.katex = katex;
